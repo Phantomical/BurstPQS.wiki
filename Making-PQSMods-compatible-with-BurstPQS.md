@@ -212,7 +212,7 @@ class BatchPQSMod_Example
 ## Available Callback Functions
 Above, you saw [`IBatchPQSHeightJob`] and [`IBatchPQSVertexJob`]. These aren't the only ones available! 
 
-The rest of this section is TODO.
+Check out [Build Job Interfaces & Ordering](https://github.com/Phantomical/BurstPQS/wiki/Build-Job-Interfaces-&-Ordering) for a list of all available interfaces you can implement along with when and where they are called.
 
 ## Managing Native Resources
 You will frequently find that you have unmanaged resources that you need to explicitly dispose of. BurstPQS makes this easy: implement `IDisposable` on your job struct and it will be called after the quad build has completed:
