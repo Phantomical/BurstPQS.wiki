@@ -2,6 +2,7 @@
 ### [Making PQSMods Compatible With BurstPQS](Making-PQSMods-compatible-with-BurstPQS)
 * [Writing a BatchPQSMod Adapter](Making-PQSMods-compatible-with-BurstPQS#writing-a-batchpqsmod-adapter)
 * [Burst Compilation](Making-PQSMods-compatible-with-BurstPQS#burst-compilation)
+* [Recommended Project Structure](Making-PQSMods-compatible-with-BurstPQS#recommended-project-structure)
 * [Managing Native Resources](Making-PQSMods-compatible-with-BurstPQS#managing-native-resources)
 * [Accessing MapSOs](Making-PQSMods-compatible-with-BurstPQS#accessing-mapsos)
 * [Accessing Texture2Ds](Making-PQSMods-compatible-with-BurstPQS#accessing-texture2ds)
