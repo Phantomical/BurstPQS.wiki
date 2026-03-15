@@ -1,0 +1,6 @@
+* [Home](https://github.com/Phantomical/BurstPQS/wiki)
+* [Making PQSMods Compatible With BurstPQS](Making-PQSMods-compatible-with-BurstPQS)
+  * [Writing a BatchPQSMod Adapter](https://github.com/Phantomical/BurstPQS/wiki/Making-PQSMods-compatible-with-BurstPQS#writing-a-batchpqsmod-adapter)
+  * [Burst Compilation](https://github.com/Phantomical/BurstPQS/wiki/Making-PQSMods-compatible-with-BurstPQS#burst-compilation)
+  * [Managing Native Resources](https://github.com/Phantomical/BurstPQS/wiki/Making-PQSMods-compatible-with-BurstPQS#managing-native-resources)
+  * [Accessing MapSOs](https://github.com/Phantomical/BurstPQS/wiki/Making-PQSMods-compatible-with-BurstPQS#accessing-mapsos)
