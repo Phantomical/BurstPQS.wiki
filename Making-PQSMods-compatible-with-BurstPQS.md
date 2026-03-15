@@ -214,6 +214,21 @@ Above, you saw [`IBatchPQSHeightJob`] and [`IBatchPQSVertexJob`]. These aren't t
 
 Check out [Build Job Interfaces & Ordering](https://github.com/Phantomical/BurstPQS/wiki/Build-Job-Interfaces-&-Ordering) for a list of all available interfaces you can implement along with when and where they are called.
 
+## Recommended Project Structure
+If you add a `KSPAssemblyDependency` on BurstPQS directly to your main mod dll then you will have a hard dependency on BurstPQS. This is unnecessary, and I don't recommend it. Instead, create a second dll called `YourMod.BurstPQS.dll` and make it have a dependency on both your mod and `BurstPQS`.
+
+Basically, you end up with something that looks like this:
+* `YourMod.dll` - Your regular mod code
+  * `[assembly: KSPAssembly("YourMod", <version>)]`
+* `YourMod.BurstPQS.dll` - BurstPQS-related code
+  * `[assembly: KSPAssembly("YourMod.BurstPQS", <version>)]`
+  * `[assembly: KSPAssemblyDependency("YourMod", <version>)]`
+  * `[assembly: KSPAssemblyDependency("BurstPQS", <burstpqs version>)]`
+
+This way, if BurstPQS is not installed then `YourMod.BurstPQS.dll` will not be loaded and everything works the same as it would before. If it is, however, then `YourMod.BurstPQS.dll` gets loaded, BurstPQS picks up the BatchPQSMod adapters you have defined and they automatically get used.
+
+You can use [KSPBuildTools](https://github.com/KSPModdingLibs/KSPBuildTools) to automatically generate most of these attributes without you needing to manually define them.
+
 ## Managing Native Resources
 You will frequently find that you have unmanaged resources that you need to explicitly dispose of. BurstPQS makes this easy: implement `IDisposable` on your job struct and it will be called after the quad build has completed:
 ```cs
