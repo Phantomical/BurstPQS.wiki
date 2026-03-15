@@ -1,4 +1,4 @@
-### [Home](/)
+# [BurstPQS](/)
 ### [Making PQSMods Compatible With BurstPQS](Making-PQSMods-compatible-with-BurstPQS)
 * [Writing a BatchPQSMod Adapter](Making-PQSMods-compatible-with-BurstPQS#writing-a-batchpqsmod-adapter)
 * [Burst Compilation](Making-PQSMods-compatible-with-BurstPQS#burst-compilation)
