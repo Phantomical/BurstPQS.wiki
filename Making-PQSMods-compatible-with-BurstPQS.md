@@ -43,7 +43,7 @@ If you configure a planet to use this PQSMod when BurstPQS is installed you will
 [BurstPQS] BatchPQS not supported for surface <blah>. Falling back to regular PQS.
 ```
 
-This is BurstPQS telling you that it doesn't know how to handle `PQSMod_Example`, so it will instead build all the terrain on the main thread. To make we'll have to write a `BatchPQSMod` that adapts `PQSMod_Example` into something BurstPQS knows how to work with.
+This is BurstPQS telling you that it doesn't know how to handle `PQSMod_Example`, so it will instead build all the terrain on the main thread. To make it work we'll have to write a `BatchPQSMod` that adapts `PQSMod_Example` into something BurstPQS knows how to work with.
 
 A simple adapter looks like this:
 ```cs
@@ -74,7 +74,7 @@ There are a couple of moving parts here to cover before we move on.
   This tells BurstPQS that this class a BatchPQSMod adapter for `PQSMod_Example`.
 
 > [!WARNING]
-> BurstPQS only looks for BatchPQSMods in assemblies that have a `KSPAssemblyDependency`. You need to make sure to add one for your mod dll or else your adapters will not be found. See the TODO page for a recommended project setup.
+> BurstPQS only looks for BatchPQSMods in assemblies that have a `KSPAssemblyDependency` on BurstPQS. You need to make sure to add one for your mod dll or else your adapters will not be found. See the TODO page for a recommended project setup.
 
 If you use the BatchPQSMod adapter we wrote above you'll should see that the there are no longer any log messages about unsupported BatchPQS mods. You might also have noticed that the mod doesn't... actually seem to be having any effects? The problem is BurstPQS expects our adapter to reimplement `OnVertexBuildHeight` and `OnVertexBuild` but we haven't done that yet. How do we do that? Let's see!
 
